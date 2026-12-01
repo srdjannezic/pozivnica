@@ -448,7 +448,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   transition:transform .9s cubic-bezier(.5,0,.8,.6) .25s,opacity .5s ease .65s}
 .lx-seal i:first-child{-webkit-clip-path:polygon(0 0,52% 0,44% 30%,56% 55%,46% 100%,0 100%);clip-path:polygon(0 0,52% 0,44% 30%,56% 55%,46% 100%,0 100%)}
 .lx-seal i:last-child{-webkit-clip-path:polygon(52% 0,100% 0,100% 100%,46% 100%,56% 55%,44% 30%);clip-path:polygon(52% 0,100% 0,100% 100%,46% 100%,56% 55%,44% 30%)}
-.lx-hint{position:relative;z-index:2;margin-top:calc(min(92vw,560px)*.14);font-family:var(--display);font-weight:400;font-size:clamp(40px,10.5vw,54px);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--gold);text-shadow:0 0 .5px var(--gold),0 0 .5px var(--gold),0 1px 6px rgba(255,250,240,.9);white-space:nowrap;animation:lxh 1.2s ease-in-out infinite;transition:opacity .4s}
+.lx-hint{position:relative;z-index:2;margin-top:calc(min(92vw,560px)*.14);font-family:var(--display);font-weight:400;font-size:clamp(42px,calc(10.5vw + 2px),56px);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--gold);text-shadow:0 0 .5px var(--gold),0 0 .5px var(--gold),0 1px 6px rgba(255,250,240,.9);white-space:nowrap;animation:lxh 1.2s ease-in-out infinite;transition:opacity .4s}
 @keyframes lxh{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.96)}}
 .lx.go{cursor:default}
 .lx.go .lx-hint{opacity:0;animation:none}
@@ -482,6 +482,10 @@ body{color:#4a5740}
   html,body{background-color:#f5ede0!important;color:#4a5740}
   img,canvas,svg,video{filter:none!important}
 }
+.lx-seal{animation:lxSealPulse 1.2s ease-in-out infinite}
+@keyframes lxSealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.lx.go .lx-seal{animation:none}
+@media (prefers-reduced-motion:reduce){.lx-seal{animation:none}}
 </style>
 </head>
 <body>
