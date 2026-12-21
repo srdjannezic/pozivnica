@@ -700,13 +700,13 @@ body{color:#4a5740}
   window.addEventListener('scroll',function(){ if(document.documentElement.classList.contains('locked') && window.scrollY>0) window.scrollTo(0,0); });
   setTimeout(unlock,60000);
 
-  /* calendar link: mobile Google Calendar event editor on phones, desktop template on computers */
+  /* calendar link: phones open the .ics file in their own calendar app, computers get the Google Calendar page */
   (function(){
     var b=document.getElementById('calBtn'); if(!b) return;
     var mobile=/Android|iPhone|iPad|iPod|Mobile|SamsungBrowser/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
     if(mobile){
-      var q=b.getAttribute('href').split('?')[1].replace(/(^|&)action=TEMPLATE&?/,'$1');
-      b.setAttribute('href','https://calendar.google.com/calendar/u/0/r/eventedit?'+q);
+      b.setAttribute('href','vencanje.ics');
+      b.removeAttribute('target');
     }
   })();
   function open(){

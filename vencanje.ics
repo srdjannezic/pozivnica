@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Milica i Srdjan//Pozivnica//SR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vencanje-20270606@srdjannezic.github.io
+DTSTAMP:20261221T190000Z
+DTSTART:20270606T104500Z
+DTEND:20270606T220000Z
+SUMMARY:Venčanje Milice i Srđana
+DESCRIPTION:Crkveno venčanje u 12:45\, restoran Garden Hill od 15 časov
+ a\, venčanje u 16 časova.
+LOCATION:Crkva Svetog Vasilija Ostroškog
+END:VEVENT
+END:VCALENDAR
