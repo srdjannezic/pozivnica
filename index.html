@@ -711,7 +711,8 @@ body{color:#4a5740}
         b.setAttribute('href',b.href.replace(/^https:/,'intent:')+'#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url='+encodeURIComponent(ics)+';end');
         b.removeAttribute('target');
       }
-    } else if(mobile){
+    } else if(mobile && /Safari\//.test(ua) && !/FBAN|FBAV|Instagram|Viber/i.test(ua)){
+      /* in-app browsers on iPhone may not open .ics files, so they keep the Google Calendar link too */
       b.setAttribute('href',ics);
       b.removeAttribute('target');
     }
