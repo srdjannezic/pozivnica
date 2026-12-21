@@ -700,7 +700,7 @@ body{color:#4a5740}
   window.addEventListener('scroll',function(){ if(document.documentElement.classList.contains('locked') && window.scrollY>0) window.scrollTo(0,0); });
   setTimeout(unlock,60000);
 
-  /* calendar link: Android opens the Google Calendar app (.ics if it is missing), iPhone opens the .ics in its calendar, computers get the Google Calendar page */
+  /* calendar link: Android opens the Google Calendar app (mobile Google Calendar page if it is missing), iPhone opens the .ics in its calendar, computers get the Google Calendar page */
   (function(){
     var b=document.getElementById('calBtn'); if(!b) return;
     var mobile=/Android|iPhone|iPad|iPod|Mobile|SamsungBrowser/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -708,7 +708,7 @@ body{color:#4a5740}
     if(/Android/i.test(ua)){
       /* in-app browsers (wv) cannot open intent: links, so they keep the plain Google Calendar link */
       if(!/; wv\)/.test(ua)){
-        b.setAttribute('href',b.href.replace('https://calendar.google.com/calendar/render?','intent://www.google.com/calendar/event?')+'#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url='+encodeURIComponent(ics)+';end');
+        b.setAttribute('href',b.href.replace('https://calendar.google.com/calendar/render?','intent://www.google.com/calendar/event?')+'#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url='+encodeURIComponent(b.href.replace('/calendar/render?','/calendar/gp#~calendar:view=e&bm=1&'))+';end');
         b.removeAttribute('target');
       }
     } else if(mobile && /Safari\//.test(ua) && !/FBAN|FBAV|Instagram|Viber/i.test(ua)){
